@@ -1,0 +1,36 @@
+# AutoStream AI Agent
+
+A conversational AI agent for AutoStream — a SaaS video editing platform.
+Built for the ServiceHive Inflx ML Intern Assignment.
+
+## How to Run
+
+1. Install dependencies:
+pip3 install -r requirements.txt
+
+2. Set your API key:
+export GOOGLE_API_KEY=your_key_here
+
+3. Run the agent:
+python3 agent.py
+
+## Architecture
+
+Built using LangGraph and Gemini 1.5 Flash.
+
+LangGraph was chosen because it provides structured graph-based control flow. Each step — intent detection, chat, and lead collection — is a separate node. Routing between nodes is based on the current conversation state, making the agent logic clean and debuggable.
+
+State is managed using a TypedDict called AgentState that persists across all turns. It tracks message history, detected intent, collected fields (name, email, platform), and lead capture status.
+
+The knowledge base is stored in a local JSON file loaded at startup and injected into the system prompt for accurate RAG-based answers.
+
+The mock_lead_capture tool only fires after all three fields are collected.
+
+## WhatsApp Integration
+
+1. Build a FastAPI webhook server
+2. Register the URL with WhatsApp Business API
+3. Extract user messages from incoming POST requests
+4. Pass messages to the LangGraph agent
+5. Send agent replies back via WhatsApp API
+6. Store AgentState per user using their phone number as key
